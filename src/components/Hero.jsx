@@ -1,0 +1,83 @@
+import { useEffect, useRef } from 'react'
+import gsap from 'gsap'
+import { ArrowRight, Shield, Leaf, Award, Moon } from 'lucide-react'
+
+export default function Hero() {
+  const ref = useRef(null)
+
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const ctx = gsap.context(() => {
+      gsap.from('.hero-anim', {
+        y: 50,
+        opacity: 0,
+        duration: 1.1,
+        ease: 'power3.out',
+        stagger: 0.08,
+        delay: 0.4,
+      })
+    }, ref)
+    return () => ctx.revert()
+  }, [])
+
+  return (
+    <section id="hero" ref={ref} className="relative h-[100dvh] min-h-[600px] flex items-end overflow-hidden">
+      {/* Background */}
+      <div className="absolute inset-0">
+        <img
+          src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=1920&q=80"
+          alt="Serene morning light"
+          className="w-full h-full object-cover"
+          loading="eager"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/70 to-charcoal/20" />
+      </div>
+
+      {/* Content */}
+      <div className="relative z-10 w-full px-6 md:px-16 pb-14 md:pb-20">
+        <div className="max-w-5xl">
+          {/* Logo / Brandmark */}
+          <div className="hero-anim flex items-center gap-2 mb-4 font-serif font-medium text-xl tracking-[0.15em] text-forest">
+            <Moon size={20} className="text-forest fill-forest" />
+            <span>Everluna</span>
+          </div>
+
+          <p className="hero-anim font-mono text-[11px] md:text-xs text-cream/50 tracking-[0.25em] uppercase mb-6 md:mb-8">
+            Chelated Magnesium Glycinate · 300 mg
+          </p>
+
+          <h1 className="mb-6 md:mb-8">
+            <span className="hero-anim block font-sans font-extrabold text-cream text-3xl sm:text-4xl md:text-5xl lg:text-6xl tracking-tight leading-[1.1]">
+              Sleep wasn't the problem.
+            </span>
+            <span className="hero-anim block font-serif italic text-clay-light text-5xl sm:text-6xl md:text-7xl lg:text-[5.5rem] tracking-tight leading-[1.05] mt-2">
+              Magnesium was.
+            </span>
+          </h1>
+
+          <p className="hero-anim text-cream/60 text-base md:text-lg max-w-xl leading-relaxed mb-8 md:mb-10 font-light">
+            300mg of chelated magnesium glycinate — the most bioavailable form —
+            formulated for women navigating the second act.
+          </p>
+
+          <div className="hero-anim flex flex-col sm:flex-row items-start sm:items-center gap-4 mb-10 md:mb-12">
+            <a href="https://shop.everluna.co/products/everluna-magnesium-glycinate" className="btn-magnetic bg-clay text-cream px-8 py-4 rounded-full text-base font-semibold flex items-center gap-3 shadow-xl shadow-clay/25 hover:shadow-clay/40">
+              <span className="btn-bg bg-clay-dark rounded-full" />
+              <span className="btn-label flex items-center gap-3">
+                Restore Your Calm — $31/mo
+                <ArrowRight size={18} />
+              </span>
+            </a>
+            <span className="text-cream/35 text-sm font-mono">or $39 one-time</span>
+          </div>
+
+          <div className="hero-anim flex flex-wrap items-center gap-6 text-cream/40 text-xs font-mono tracking-wide">
+            <span className="flex items-center gap-2"><Shield size={13} /> Third-Party Tested</span>
+            <span className="flex items-center gap-2"><Leaf size={13} /> Non-GMO</span>
+            <span className="flex items-center gap-2"><Award size={13} /> GMP Certified</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
