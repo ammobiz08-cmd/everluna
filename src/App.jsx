@@ -46,7 +46,7 @@ function AnnouncementBar() {
 /* ============================================
    FLOATING NAVBAR
    ============================================ */
-function Navbar() {
+function Navbar({ handleCheckout, checkoutLoading }) {
   const [scrolled, setScrolled] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
 
@@ -68,7 +68,7 @@ function Navbar() {
         ? 'bg-cream/70 backdrop-blur-xl border border-moss/10 shadow-lg shadow-moss/5'
         : 'bg-white/5 backdrop-blur-sm border border-white/10'
     }`}>
-      <a href="#" className={`flex items-center gap-2 font-serif font-medium text-lg tracking-[0.15em] transition-colors duration-500 ${scrolled ? 'text-moss' : 'text-cream'}`}>
+      <a href="#top" className={`flex items-center gap-2 font-serif font-medium text-lg tracking-[0.15em] transition-colors duration-500 ${scrolled ? 'text-moss' : 'text-cream'}`}>
         <Moon size={18} className={scrolled ? 'text-moss fill-moss' : 'text-cream fill-cream'} />
         <span>Everluna</span>
       </a>
@@ -81,12 +81,12 @@ function Navbar() {
         ))}
       </div>
 
-      <a href="https://shop.everluna.co/products/everluna-magnesium-glycinate" className={`hidden md:flex items-center gap-2 btn-magnetic rounded-full px-5 py-2 text-sm font-semibold ${
+      <button onClick={handleCheckout} disabled={checkoutLoading} className={`hidden md:flex items-center gap-2 btn-magnetic rounded-full px-5 py-2 text-sm font-semibold ${
         scrolled ? 'bg-clay text-cream shadow-md shadow-clay/20' : 'bg-cream/15 text-cream border border-cream/20'
-      }`}>
+      } ${checkoutLoading ? 'opacity-70 cursor-not-allowed' : ''}`}>
         <ShoppingBag size={14} />
-        <span className="btn-label">Shop Now</span>
-      </a>
+        <span className="btn-label">{checkoutLoading ? 'Loading...' : 'Shop Now'}</span>
+      </button>
 
       <button onClick={() => setMobileOpen(!mobileOpen)} className={`md:hidden ${scrolled ? 'text-moss' : 'text-cream'}`}>
         {mobileOpen ? <X size={22} /> : <Menu size={22} />}
@@ -99,10 +99,10 @@ function Navbar() {
               {l.label}
             </a>
           ))}
-          <a href="https://shop.everluna.co/products/everluna-magnesium-glycinate" className="flex items-center justify-center gap-2 w-full bg-clay text-cream py-3.5 rounded-full font-semibold mt-5" onClick={() => setMobileOpen(false)}>
+          <button onClick={handleCheckout} disabled={checkoutLoading} className="flex items-center justify-center gap-2 w-full bg-clay text-cream py-3.5 rounded-full font-semibold mt-5 disabled:opacity-70">
             <ShoppingBag size={15} />
-            Shop Now
-          </a>
+            {checkoutLoading ? 'Loading...' : 'Shop Now'}
+          </button>
         </div>
       )}
     </nav>
@@ -156,10 +156,10 @@ function StickyCart() {
             )}
           </div>
         </div>
-        <a href="#" onClick={handleCheckout} className={`btn-magnetic bg-clay text-cream px-6 py-2.5 rounded-full text-sm font-semibold flex items-center gap-2 shadow-lg shadow-clay/30 ${checkoutLoading ? 'opacity-70 pointer-events-none' : ''}`}>
+        <button onClick={handleCheckout} disabled={checkoutLoading} className={`btn-magnetic bg-clay text-cream px-6 py-2.5 rounded-full text-sm font-semibold flex items-center gap-2 shadow-lg shadow-clay/30 ${checkoutLoading ? 'opacity-70 cursor-not-allowed' : ''}`}>
           <span className="btn-label">{checkoutLoading ? 'Loading...' : 'Add to Cart'}</span>
           {!checkoutLoading && <ArrowRight size={14} />}
-        </a>
+        </button>
       </div>
     </div>
   )
@@ -170,17 +170,27 @@ function StickyCart() {
    ============================================ */
 export default function App() {
   const [modalOpen, setModalOpen] = useState(false)
+  const [checkoutLoading, setCheckoutLoading] = useState(false)
+  const { buildCheckoutUrl } = useShopifyProduct()
 
   useEffect(() => {
     const timer = setTimeout(() => setModalOpen(true), 25000)
     return () => clearTimeout(timer)
   }, [])
 
+  const handleCheckout = async (e) => {
+    e.preventDefault()
+    setCheckoutLoading(true)
+    const url = await buildCheckoutUrl(true) // Default to subscribe
+    window.location.href = url
+    setCheckoutLoading(false)
+  }
+
   return (
     <>
       <NoiseOverlay />
       <AnnouncementBar />
-      <Navbar />
+      <Navbar handleCheckout={handleCheckout} checkoutLoading={checkoutLoading} />
 
       <main>
         <Hero />

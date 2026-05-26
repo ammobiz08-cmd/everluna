@@ -78,7 +78,7 @@ export default function Hero() {
           </p>
 
           <div className="hero-anim flex flex-col sm:flex-row items-start sm:items-center gap-4 mb-10 md:mb-12">
-            <a href="#" onClick={handleCheckout} className={`btn-magnetic bg-clay text-cream px-8 py-4 rounded-full text-base font-semibold flex items-center gap-3 shadow-xl shadow-clay/25 hover:shadow-clay/40 ${checkoutLoading ? 'opacity-70 pointer-events-none' : ''}`}>
+            <button onClick={handleCheckout} disabled={checkoutLoading} className={`btn-magnetic bg-clay text-cream px-8 py-4 rounded-full text-base font-semibold flex items-center gap-3 shadow-xl shadow-clay/25 hover:shadow-clay/40 ${checkoutLoading ? 'opacity-70 cursor-not-allowed' : ''}`}>
               <span className="btn-bg bg-clay-dark rounded-full" />
               <span className="btn-label flex items-center gap-3">
                 {checkoutLoading ? (
@@ -93,7 +93,7 @@ export default function Hero() {
                   </>
                 )}
               </span>
-            </a>
+            </button>
             <span className="text-cream/35 text-sm font-mono">
               or {!loading ? formatPrice(oneTimeAmount, oneTimeCurrency) : '$39'} one-time
             </span>

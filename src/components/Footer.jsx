@@ -1,21 +1,51 @@
+import { useState } from 'react'
 import { ArrowRight, Moon } from 'lucide-react'
 
 const navColumns = [
   {
     title: 'Product',
-    links: ['How It Works', 'Ingredients', 'Reviews', 'FAQ'],
+    links: [
+      { label: 'How It Works', href: '#mechanism' },
+      { label: 'Ingredients', href: '#mechanism' },
+      { label: 'Reviews', href: '#reviews' },
+      { label: 'FAQ', href: '#faq' },
+    ],
   },
   {
     title: 'Company',
-    links: ['Our Story', 'Science', 'Blog', 'Contact'],
+    links: [
+      { label: 'Our Story', href: '#hero' },
+      { label: 'Science', href: '#mechanism' },
+      { label: 'Blog', href: '#top' },
+      { label: 'Contact', href: '#top' },
+    ],
   },
   {
     title: 'Support',
-    links: ['Shipping Policy', 'Returns', 'Account', 'Help Center'],
+    links: [
+      { label: 'Shipping Policy', href: '#top' },
+      { label: 'Returns', href: '#top' },
+      { label: 'Account', href: '#top' },
+      { label: 'Help Center', href: '#top' },
+    ],
   },
 ]
 
 export default function Footer() {
+  const [email, setEmail] = useState('')
+  const [status, setStatus] = useState('idle')
+
+  const handleSubscribe = (e) => {
+    e.preventDefault()
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+    if (!emailRegex.test(email)) {
+      setStatus('error')
+      return
+    }
+    setStatus('loading')
+    setTimeout(() => setStatus('success'), 800)
+  }
+
   return (
     <footer className="bg-charcoal rounded-t-6xl relative overflow-hidden">
       {/* Main footer */}
@@ -23,7 +53,7 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 md:gap-8 mb-16 md:mb-20">
           {/* Brand column */}
           <div className="lg:col-span-2">
-            <a href="#" className="flex items-center gap-2 font-serif font-medium text-cream text-2xl tracking-[0.15em]">
+            <a href="#top" className="flex items-center gap-2 font-serif font-medium text-cream text-2xl tracking-[0.15em]">
               <Moon size={22} className="text-clay fill-clay" />
               <span>Everluna</span>
             </a>
@@ -51,9 +81,9 @@ export default function Footer() {
               </h4>
               <ul className="space-y-3">
                 {col.links.map(link => (
-                  <li key={link}>
-                    <a href="#" className="link-lift text-cream/40 text-sm hover:text-cream/70 transition-colors">
-                      {link}
+                  <li key={link.label}>
+                    <a href={link.href} className="link-lift text-cream/40 text-sm hover:text-cream/70 transition-colors">
+                      {link.label}
                     </a>
                   </li>
                 ))}
@@ -68,18 +98,26 @@ export default function Footer() {
             <h4 className="font-sans font-semibold text-cream text-base mb-1">Stay in the know.</h4>
             <p className="text-cream/30 text-sm">New research, exclusive offers, and sleep tips — no noise.</p>
           </div>
-          <form className="flex gap-2 w-full md:w-auto" onSubmit={e => e.preventDefault()}>
-            <input
-              type="email"
-              placeholder="you@email.com"
-              className="bg-cream/5 border border-cream/10 rounded-full px-5 py-2.5 text-sm text-cream placeholder:text-cream/20 focus:outline-none focus:border-cream/20 w-full md:w-64 transition-colors"
-            />
-            <button className="btn-magnetic bg-clay text-cream px-5 py-2.5 rounded-full text-sm font-semibold flex-shrink-0">
-              <span className="btn-label flex items-center gap-1.5">
-                Join <ArrowRight size={13} />
-              </span>
-            </button>
-          </form>
+          {status === 'success' ? (
+            <div className="flex items-center gap-2 text-clay-light bg-clay/10 px-6 py-3 rounded-full border border-clay/20 w-full md:w-auto">
+              <span className="font-semibold text-sm">Thanks! We will be in touch.</span>
+            </div>
+          ) : (
+            <form className="flex flex-col sm:flex-row gap-2 w-full md:w-auto" onSubmit={handleSubscribe}>
+              <input
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="you@email.com"
+                className={`bg-cream/5 border rounded-full px-5 py-2.5 text-sm text-cream placeholder:text-cream/20 focus:outline-none w-full sm:w-64 transition-colors ${status === 'error' ? 'border-red-500 focus:border-red-500' : 'border-cream/10 focus:border-cream/20'}`}
+              />
+              <button disabled={status === 'loading'} className="btn-magnetic bg-clay text-cream px-5 py-2.5 rounded-full text-sm font-semibold flex-shrink-0 disabled:opacity-70 disabled:cursor-not-allowed">
+                <span className="btn-label flex items-center justify-center gap-1.5">
+                  {status === 'loading' ? 'Joining...' : 'Join'} {!status && <ArrowRight size={13} />}
+                </span>
+              </button>
+            </form>
+          )}
         </div>
 
         {/* FDA Disclaimer */}
@@ -97,10 +135,10 @@ export default function Footer() {
         {/* Bottom bar */}
         <div className="flex flex-col md:flex-row items-center justify-between gap-4 text-cream/15 text-[10px] font-mono tracking-wide">
           <p>© 2026 Everluna Wellness Inc. All rights reserved.</p>
-          <div className="flex items-center gap-6">
-            <a href="#" className="hover:text-cream/30 transition-colors">Privacy Policy</a>
-            <a href="#" className="hover:text-cream/30 transition-colors">Terms of Service</a>
-            <a href="#" className="hover:text-cream/30 transition-colors">Accessibility</a>
+          <div className="flex flex-wrap items-center gap-6">
+            <a href="#top" className="hover:text-cream/30 transition-colors">Privacy Policy</a>
+            <a href="#top" className="hover:text-cream/30 transition-colors">Terms of Service</a>
+            <a href="#top" className="hover:text-cream/30 transition-colors">Accessibility</a>
           </div>
         </div>
       </div>
