@@ -11,7 +11,8 @@ import Authority from './components/Authority'
 import FAQ from './components/FAQ'
 import EmailModal from './components/EmailModal'
 import Footer from './components/Footer'
-
+import { useShopifyProduct } from './hooks/useShopifyProduct'
+import { formatPrice } from './lib/shopify'
 gsap.registerPlugin(ScrollTrigger)
 
 /* ============================================
@@ -105,7 +106,6 @@ function Navbar() {
         </div>
       )}
     </nav>
-  )
 }
 
 /* ============================================
@@ -113,6 +113,8 @@ function Navbar() {
    ============================================ */
 function StickyCart() {
   const [visible, setVisible] = useState(false)
+  const [checkoutLoading, setCheckoutLoading] = useState(false)
+  const { product, loading, buildCheckoutUrl } = useShopifyProduct()
 
   useEffect(() => {
     const onScroll = () => {
@@ -125,19 +127,37 @@ function StickyCart() {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
+  const { subscribeAmount, compareAtAmount, oneTimeCurrency } = product.pricing ?? {}
+
+  const handleCheckout = async (e) => {
+    e.preventDefault()
+    setCheckoutLoading(true)
+    const url = await buildCheckoutUrl(true) // Default to subscribe
+    window.location.href = url
+    setCheckoutLoading(false)
+  }
+
   return (
     <div className={`sticky-cart ${visible ? 'visible' : ''} fixed bottom-0 left-0 right-0 z-40 bg-moss/95 backdrop-blur-xl border-t border-cream/10`}>
       <div className="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
         <div className="flex items-center gap-3">
           <p className="text-cream font-semibold text-sm md:text-base">Everluna Magnesium</p>
           <div className="hidden sm:flex items-center gap-2">
-            <span className="text-cream/40 line-through text-sm">$49</span>
-            <span className="text-clay-light font-bold">$31/mo</span>
+            {!loading && (
+              <>
+                <span className="text-cream/40 line-through text-sm">
+                  {formatPrice(compareAtAmount, oneTimeCurrency)}
+                </span>
+                <span className="text-clay-light font-bold">
+                  {formatPrice(subscribeAmount, oneTimeCurrency)}/mo
+                </span>
+              </>
+            )}
           </div>
         </div>
-        <a href="https://shop.everluna.co/products/everluna-magnesium-glycinate" className="btn-magnetic bg-clay text-cream px-6 py-2.5 rounded-full text-sm font-semibold flex items-center gap-2 shadow-lg shadow-clay/30">
-          <span className="btn-label">Add to Cart</span>
-          <ArrowRight size={14} />
+        <a href="#" onClick={handleCheckout} className={`btn-magnetic bg-clay text-cream px-6 py-2.5 rounded-full text-sm font-semibold flex items-center gap-2 shadow-lg shadow-clay/30 ${checkoutLoading ? 'opacity-70 pointer-events-none' : ''}`}>
+          <span className="btn-label">{checkoutLoading ? 'Loading...' : 'Add to Cart'}</span>
+          {!checkoutLoading && <ArrowRight size={14} />}
         </a>
       </div>
     </div>

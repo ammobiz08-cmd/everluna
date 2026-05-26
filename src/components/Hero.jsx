@@ -1,9 +1,13 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
-import { ArrowRight, Shield, Leaf, Award, Moon } from 'lucide-react'
+import { ArrowRight, Shield, Leaf, Award, Moon, Loader2 } from 'lucide-react'
+import { useShopifyProduct } from '../hooks/useShopifyProduct'
+import { formatPrice } from '../lib/shopify'
 
 export default function Hero() {
   const ref = useRef(null)
+  const [checkoutLoading, setCheckoutLoading] = useState(false)
+  const { product, loading, buildCheckoutUrl } = useShopifyProduct()
 
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
@@ -19,6 +23,16 @@ export default function Hero() {
     }, ref)
     return () => ctx.revert()
   }, [])
+
+  const { subscribeAmount, oneTimeAmount, oneTimeCurrency } = product.pricing ?? {}
+
+  const handleCheckout = async (e) => {
+    e.preventDefault()
+    setCheckoutLoading(true)
+    const url = await buildCheckoutUrl(true) // Default to subscribe
+    window.location.href = url
+    setCheckoutLoading(false)
+  }
 
   return (
     <section id="hero" ref={ref} className="relative h-[100dvh] min-h-[600px] flex items-end overflow-hidden">
@@ -56,19 +70,33 @@ export default function Hero() {
           </h1>
 
           <p className="hero-anim text-cream/60 text-base md:text-lg max-w-xl leading-relaxed mb-8 md:mb-10 font-light">
-            300mg of chelated magnesium glycinate — the most bioavailable form —
-            formulated for women navigating the second act.
+            {loading ? (
+              '300mg of chelated magnesium glycinate — the most bioavailable form — formulated for women navigating the second act.'
+            ) : (
+              product.description || '300mg of chelated magnesium glycinate — the most bioavailable form — formulated for women navigating the second act.'
+            )}
           </p>
 
           <div className="hero-anim flex flex-col sm:flex-row items-start sm:items-center gap-4 mb-10 md:mb-12">
-            <a href="https://shop.everluna.co/products/everluna-magnesium-glycinate" className="btn-magnetic bg-clay text-cream px-8 py-4 rounded-full text-base font-semibold flex items-center gap-3 shadow-xl shadow-clay/25 hover:shadow-clay/40">
+            <a href="#" onClick={handleCheckout} className={`btn-magnetic bg-clay text-cream px-8 py-4 rounded-full text-base font-semibold flex items-center gap-3 shadow-xl shadow-clay/25 hover:shadow-clay/40 ${checkoutLoading ? 'opacity-70 pointer-events-none' : ''}`}>
               <span className="btn-bg bg-clay-dark rounded-full" />
               <span className="btn-label flex items-center gap-3">
-                Restore Your Calm — $31/mo
-                <ArrowRight size={18} />
+                {checkoutLoading ? (
+                  <>
+                    <Loader2 size={16} className="animate-spin" />
+                    Loading...
+                  </>
+                ) : (
+                  <>
+                    Restore Your Calm — {!loading ? `${formatPrice(subscribeAmount, oneTimeCurrency)}/mo` : '$31/mo'}
+                    <ArrowRight size={18} />
+                  </>
+                )}
               </span>
             </a>
-            <span className="text-cream/35 text-sm font-mono">or $39 one-time</span>
+            <span className="text-cream/35 text-sm font-mono">
+              or {!loading ? formatPrice(oneTimeAmount, oneTimeCurrency) : '$39'} one-time
+            </span>
           </div>
 
           <div className="hero-anim flex flex-wrap items-center gap-6 text-cream/40 text-xs font-mono tracking-wide">
