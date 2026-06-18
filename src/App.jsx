@@ -34,11 +34,10 @@ function NoiseOverlay() {
    ============================================ */
 function AnnouncementBar() {
   return (
-    <div className="bg-moss text-cream/90 text-center py-2.5 px-4 text-xs md:text-sm font-mono tracking-wider">
+    <div className="border-b border-charcoal/8 text-center py-2.5 px-4 text-[11px] font-mono tracking-[0.3em] text-charcoal/45 uppercase bg-cream-light">
       <span>Free shipping on your first order</span>
-      <span className="mx-3 opacity-40">·</span>
-      <span className="hidden sm:inline">Subscribe & save 20%</span>
-      <span className="sm:hidden">Save 20% — Subscribe</span>
+      <span className="mx-4 opacity-30">·</span>
+      <span>Subscribe &amp; save 20%</span>
     </div>
   )
 }
@@ -93,7 +92,7 @@ function Navbar({ handleCheckout, checkoutLoading }) {
       </button>
 
       {mobileOpen && (
-        <div className="absolute top-full left-0 right-0 mt-3 bg-cream/95 backdrop-blur-2xl rounded-4xl border border-moss/10 p-6 md:hidden shadow-2xl">
+        <div className="absolute top-full left-0 right-0 mt-3 bg-cream/95 backdrop-blur-2xl rounded-2xl border border-moss/10 p-6 md:hidden shadow-2xl">
           {links.map(l => (
             <a key={l.label} href={l.href} className="block py-3.5 text-charcoal/80 font-medium border-b border-moss/5 last:border-0" onClick={() => setMobileOpen(false)}>
               {l.label}

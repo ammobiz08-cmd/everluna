@@ -29,8 +29,8 @@ export default function Authority() {
       <div className="max-w-5xl mx-auto px-6 md:px-16">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
           {/* Image */}
-          <div className="auth-reveal relative">
-            <div className="rounded-5xl overflow-hidden aspect-[4/5]">
+          <div className="auth-reveal">
+            <div className="rounded-2xl overflow-hidden aspect-[4/5]">
               <img
                 src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=800&q=80"
                 alt="Dr. Sarah Chen, MD"
@@ -38,8 +38,8 @@ export default function Authority() {
                 loading="lazy"
               />
             </div>
-            {/* Floating credential badge */}
-            <div className="absolute -bottom-4 -right-4 md:bottom-6 md:-right-6 bg-cream-light border border-moss/10 rounded-4xl px-5 py-4 shadow-xl">
+            {/* Credential badge below image */}
+            <div className="mt-4 bg-cream-dark border border-moss/8 rounded-xl px-5 py-4">
               <p className="font-mono text-[10px] text-moss/40 tracking-widest uppercase mb-1">Board Certified</p>
               <p className="font-sans font-bold text-charcoal text-sm">Integrative Medicine</p>
               <p className="text-charcoal/40 text-xs">15+ years clinical practice</p>

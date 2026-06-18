@@ -35,7 +35,7 @@ export default function Hero() {
   }
 
   return (
-    <section id="hero" ref={ref} className="relative h-[100dvh] min-h-[600px] flex items-end overflow-hidden">
+    <section id="hero" ref={ref} className="relative min-h-[100dvh] flex flex-col overflow-hidden">
       {/* Background */}
       <div className="absolute inset-0">
         <img
@@ -44,11 +44,11 @@ export default function Hero() {
           className="w-full h-full object-cover"
           loading="eager"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/70 to-charcoal/20" />
+        <div className="absolute inset-0 bg-gradient-to-t from-charcoal/80 via-charcoal/45 to-charcoal/55" />
       </div>
 
-      {/* Content */}
-      <div className="relative z-10 w-full px-6 md:px-16 pb-14 md:pb-20">
+      {/* Content — vertically centered */}
+      <div className="relative z-10 flex-1 flex flex-col justify-center px-6 md:px-16 pt-32 pb-12">
         <div className="max-w-5xl">
           {/* Logo / Brandmark */}
           <div className="hero-anim flex items-center gap-2 mb-4 font-serif font-medium text-xl tracking-[0.15em] text-forest">
@@ -105,6 +105,12 @@ export default function Hero() {
             <span className="flex items-center gap-2"><Award size={13} /> GMP Certified</span>
           </div>
         </div>
+      </div>
+
+      {/* Bottom trust strip */}
+      <div className="relative z-10 border-t border-cream/8 px-6 md:px-16 py-5 flex flex-wrap items-center justify-between gap-4">
+        <p className="font-mono text-[10px] text-cream/25 tracking-[0.3em] uppercase">Chelated Magnesium Glycinate · 300mg</p>
+        <p className="font-mono text-[10px] text-cream/20 tracking-widest uppercase">60-Day Money-Back Guarantee</p>
       </div>
     </section>
   )

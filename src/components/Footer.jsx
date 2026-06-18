@@ -47,7 +47,7 @@ export default function Footer() {
   }
 
   return (
-    <footer className="bg-charcoal rounded-t-6xl relative overflow-hidden">
+    <footer className="bg-charcoal rounded-t-2xl relative overflow-hidden">
       {/* Main footer */}
       <div className="max-w-6xl mx-auto px-6 md:px-16 pt-16 md:pt-24 pb-10">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 md:gap-8 mb-16 md:mb-20">

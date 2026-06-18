@@ -63,7 +63,7 @@ function parseProduct(raw) {
 }
 
 // ─── Hook ──────────────────────────────────────────────────────────────────────
-export function useShopifyProduct(handle = 'everluna-magnesium-glycinate') {
+export function useShopifyProduct(handle = 'everluna-magnesium-glycinate-1') {
   const [product, setProduct] = useState(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
